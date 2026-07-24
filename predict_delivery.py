@@ -25,7 +25,7 @@ df = df[
     & (df["delivery_minutes"] <= 180)
 ].copy()
 
-# These steps exactly match v2 training feature generation.
+
 df = df.sort_values("pickup_time").reset_index(drop=True)
 
 df["pickup_hour"] = df["pickup_time"].dt.hour
