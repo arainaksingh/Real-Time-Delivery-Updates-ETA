@@ -14,7 +14,7 @@ A real-time backend system that predicts food delivery ETAs by combining restaur
 
 ---
 
-## 🏗️ Tech Stack
+## Tech Stack
 
 ### Backend
 - Node.js
@@ -33,7 +33,7 @@ A real-time backend system that predicts food delivery ETAs by combining restaur
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 Real-Time-Delivery-Updates-ETA/
@@ -72,7 +72,7 @@ Real-Time-Delivery-Updates-ETA/
 
 ---
 
-## ⚙️ System Architecture
+## System Architecture
 
 ```
                 Client
@@ -96,7 +96,7 @@ Real-Time-Delivery-Updates-ETA/
 ```
 ---
 
-## 📌 REST APIs
+## REST APIs
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -107,7 +107,7 @@ Real-Time-Delivery-Updates-ETA/
 
 ---
 
-## 🗄️ Database Tables
+## Database Tables
 
 - `orders`
 - `order_status_history`
