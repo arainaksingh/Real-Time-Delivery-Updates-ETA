@@ -27,13 +27,13 @@ df = df[
     & (df["delivery_minutes"] <= 180)
 ].copy()
 
-# Sort first: every historical value below uses only earlier deliveries.
+
 df = df.sort_values("pickup_time").reset_index(drop=True)
 
 df["pickup_hour"] = df["pickup_time"].dt.hour
 df["pickup_day_of_week"] = df["pickup_time"].dt.dayofweek
 
-# Rider history before this order — never use the current order's actual outcome.
+
 df["rider_previous_delivery_count"] = df.groupby("rider_id").cumcount()
 
 df["rider_historical_avg_minutes"] = (
@@ -46,7 +46,7 @@ df["rider_last_10_avg_minutes"] = (
     .transform(lambda values: values.shift().rolling(10, min_periods=1).mean())
 )
 
-# Fallback for riders with no past deliveries: prior global delivery average.
+
 df["prior_global_avg_minutes"] = (
     df["delivery_minutes"].shift().expanding(min_periods=1).mean()
 )
@@ -84,7 +84,7 @@ categorical_features = [
 for column in categorical_features:
     df[column] = df[column].fillna("Unknown").astype(str)
 
-# Train on old deliveries, test on newer deliveries.
+
 split_index = int(len(df) * 0.8)
 
 X_train = df[features].iloc[:split_index]
