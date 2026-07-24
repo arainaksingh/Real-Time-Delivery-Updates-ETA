@@ -124,9 +124,8 @@ async function updateOrderStatus(req, res) {
       [id, status]
     );
 
-    // ============================
-    // WebSocket Broadcast
-    // ============================
+  
+    // websocket 
 
     const wss = req.app.get("wss");
 
@@ -147,8 +146,6 @@ async function updateOrderStatus(req, res) {
       });
 
     }
-
-    // ============================
 
     res.json({
       orderId: id,
