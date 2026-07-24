@@ -10,13 +10,13 @@ MODEL_PATH = "models/prep_time_catboost_model.cbm"
 
 df = pd.read_csv(DATA_PATH)
 
-# Keep valid completed orders with a known preparation duration.
+
 df = df[
     (df["Order Status"] == "Delivered")
     & df["KPT duration (minutes)"].notna()
 ].copy()
 
-# Turn "3km" into 3.0.
+
 df["distance_km"] = (
     df["Distance"].astype(str).str.extract(r"([\d.]+)")[0].astype(float)
 )
@@ -72,7 +72,7 @@ categorical_features = [
 for column in categorical_features:
     df[column] = df[column].fillna("Unknown").astype(str)
 
-# Train on older orders and test on newer orders.
+
 df = df.sort_values("order_placed_at").reset_index(drop=True)
 split_index = int(len(df) * 0.8)
 
