@@ -8,15 +8,14 @@ ROWS = 5000
 restaurant_avg_prep = rng.uniform(10, 30, ROWS)
 distance_km = rng.uniform(1, 12, ROWS)
 order_hour = rng.integers(8, 23, ROWS)
-day_of_week = rng.integers(0, 7, ROWS)  # 0 = Monday
+day_of_week = rng.integers(0, 7, ROWS)  
 courier_availability = rng.uniform(0.3, 1.0, ROWS)
 confirmation_minutes = rng.uniform(1, 8, ROWS)
 
-# Rush periods and weekends generally take longer.
 is_rush_hour = np.isin(order_hour, [12, 13, 19, 20, 21]).astype(int)
 is_weekend = np.isin(day_of_week, [5, 6]).astype(int)
 
-# This is the realistic relationship that the future model will learn.
+
 actual_delivery_minutes = (
     confirmation_minutes
     + restaurant_avg_prep
@@ -24,7 +23,7 @@ actual_delivery_minutes = (
     + (is_rush_hour * 6)
     + (is_weekend * 2)
     + ((1 - courier_availability) * 12)
-    + rng.normal(0, 3, ROWS)  # real-world unpredictability
+    + rng.normal(0, 3, ROWS) 
 )
 
 actual_delivery_minutes = np.clip(actual_delivery_minutes, 12, None)
